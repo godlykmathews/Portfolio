@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { posts } from "../posts.js";
-import { Arrow } from "../components/UI.jsx";
 
-const publishedPosts = posts;
 const formatDate = (date) =>
   new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
@@ -33,40 +31,36 @@ function PostList({ items }) {
 }
 
 export function LatestPosts() {
-  if (!publishedPosts.length) return null;
+  if (!posts.length) return null;
   return (
     <section className="home-section writing-section" aria-labelledby="writing-heading">
       <div className="section-heading">
-        <h2 id="writing-heading">Writing</h2>
-        <Link className="text-link quiet-link" to="/blog">All notes <Arrow /></Link>
+        <h2 id="writing-heading">From the blog</h2>
+        <Link className="text-link" to="/blog">All posts</Link>
       </div>
-      <PostList items={publishedPosts.slice(0, 1)} />
+      <PostList items={posts.slice(0, 1)} />
     </section>
   );
 }
 
 export function Blog() {
   const years = [
-    ...new Set(publishedPosts.map((post) => post.date.slice(0, 4))),
+    ...new Set(posts.map((post) => post.date.slice(0, 4))),
   ];
   return (
     <>
       <div className="page-heading">
-        <p className="eyebrow">Notes</p>
-        <h1>
-          Writing.
-        </h1>
+        <h1>Blog<span className="period">.</span></h1>
         <p className="lead">
-          Notes on building software and what I learn along the way.
+          Technical notes from my projects.
         </p>
       </div>
-      <a className="text-link rss-link" href="/blog/feed.xml">RSS feed <Arrow /></a>
       {years.length ? (
         years.map((year) => (
           <section className="writing-year" key={year} aria-labelledby={`year-${year}`}>
             <h2 id={`year-${year}`}>{year}</h2>
             <PostList
-              items={publishedPosts.filter((post) =>
+              items={posts.filter((post) =>
                 post.date.startsWith(year),
               )}
             />
@@ -81,13 +75,13 @@ export function Blog() {
 
 export function BlogPost() {
   const { slug } = useParams();
-  const post = publishedPosts.find((item) => item.slug === slug);
+  const post = posts.find((item) => item.slug === slug);
   if (!post)
     return (
       <div className="page-heading not-found">
         <h1>Post not found.</h1>
         <p>
-          <Link className="text-link" to="/blog">Back to writing <Arrow /></Link>
+          <Link className="text-link" to="/blog">Back to blog</Link>
         </p>
       </div>
     );
@@ -99,11 +93,11 @@ export function BlogPost() {
           {formatDate(post.date)}
         </time>
         {post.tags.length > 0 && (
-          <p className="post-tags">Tags: {post.tags.join(", ")}</p>
+          <ul className="stack" aria-label="Tags">{post.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
         )}
       </header>
       <PostContent key={post.slug} load={post.load} />
-      <Link className="text-link" to="/blog">All notes <Arrow /></Link>
+      <Link className="text-link" to="/blog">All posts</Link>
     </article>
   );
 }

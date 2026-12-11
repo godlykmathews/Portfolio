@@ -1,36 +1,32 @@
-.post-list { margin: 0; padding: 0; list-style: none; }
-.post-list li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line); }
+.post-list { padding: 0; list-style: none; }
+.post-list li { display: grid; grid-template-columns: minmax(6.5rem, 1fr) 4fr; gap: 1.5rem; align-items: baseline; padding: 1.4rem 0; border-top: 1px solid var(--line); }
 .post-list li:last-child { border-bottom: 1px solid var(--line); }
-.post-date { color: var(--muted); font-size: 11px; }
-.post-title { margin: 0 0 10px; font-size: 19px; font-weight: 500; }
-.post-title a { display: inline-block; padding-block: 5px; text-decoration: none; }
+.post-date { color: var(--muted); font: .82rem/1.6 var(--mono); }
+.post-title { font-size: 1.5rem; letter-spacing: -.035em; }
+.post-title a { display: inline-block; padding-block: .28rem; text-decoration: none; }
 .post-title a:hover { text-decoration: underline; }
-.post-summary { margin: 0; color: var(--muted); font-size: 14px; }
-.rss-link { color: var(--muted); margin-bottom: 24px; }
-.writing-year { margin-bottom: 48px; }
-.writing-year > h2 { font-size: 14px; margin-bottom: 20px; }
-.post-body { max-width: 660px; margin-inline: auto; padding: 64px 0 40px; }
-.post-header { padding-bottom: 28px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
-.post-header h1 { font-size: clamp(34px, 5vw, 48px); margin-bottom: 24px; }
-.post-header .post-date { display: block; }
-.post-tags { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+.post-summary { color: var(--muted); margin-top: .3rem; }
+.writing-year { margin-bottom: 3rem; }
+.writing-year > h2 { font-size: 1.3rem; margin-bottom: 1rem; }
+.post-body { max-width: 43rem; margin-inline: auto; padding: clamp(3rem, 6vw, 4.5rem) 0 2.5rem; }
+.post-header { padding-bottom: 1.75rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
+.post-header h1 { font-size: clamp(2.5rem, 5.5vw, 4rem); margin-bottom: 1.25rem; }
+.post-header .stack { margin-top: .65rem; }
 .markdown-content { overflow-wrap: break-word; }
-.markdown-content p { margin-bottom: 20px; }
-.markdown-content h2 { font-size: 24px; margin: 36px 0 18px; }
-.markdown-content h3 { font-size: 19px; margin: 28px 0 16px; }
+.markdown-content p { margin-bottom: 1.25rem; }
+.markdown-content h2 { font-size: 1.65rem; margin: 2.25rem 0 1.125rem; }
+.markdown-content h3 { font-size: 1.25rem; margin: 1.75rem 0 1rem; }
 .markdown-content img { max-width: 100%; height: auto; }
-.markdown-content code { font-family: ui-monospace, monospace; font-size: 0.85em; }
-.markdown-content pre { margin: 0 0 20px; padding: 20px; overflow-x: auto; border: 1px solid var(--line); background: #f1f1ec; line-height: 1.5; }
-.markdown-content blockquote { margin: 0 0 20px; padding-left: 20px; border-left: 2px solid var(--accent); color: var(--muted); }
-.markdown-content ul, .markdown-content ol { margin: 0 0 20px; padding-left: 24px; }
-.markdown-content li { margin-bottom: 8px; }
-.markdown-content table { display: block; max-width: 100%; overflow-x: auto; margin: 0 0 20px; border-collapse: collapse; }
-.markdown-content th, .markdown-content td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; }
-.markdown-content hr { margin: 28px 0; border: 0; border-top: 1px solid var(--line); }
-.markdown-content details { margin-bottom: 20px; }
-.markdown-content summary { margin-bottom: 12px; cursor: pointer; }
-@media (max-width: 600px) {
-  .post-list li { grid-template-columns: 1fr; gap: 10px; }
-  .post-title { font-size: 18px; }
-  .post-body { padding-top: 48px; }
+.markdown-content code { font-family: var(--mono); font-size: .85em; }
+.markdown-content pre { margin: 0 0 1.25rem; padding: 1.25rem; overflow-x: auto; border: 1px solid var(--line); background: var(--panel); line-height: 1.5; }
+.markdown-content blockquote { margin: 0 0 1.25rem; padding-left: 1.25rem; border-left: 2px solid var(--accent); color: var(--muted); }
+.markdown-content ul, .markdown-content ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+.markdown-content li { margin-bottom: .5rem; }
+.markdown-content table { display: block; max-width: 100%; overflow-x: auto; margin: 0 0 1.25rem; border-collapse: collapse; }
+.markdown-content th, .markdown-content td { padding: .5rem .75rem; border: 1px solid var(--line); text-align: left; }
+.markdown-content hr { margin: 1.75rem 0; border: 0; border-top: 1px solid var(--line); }
+.markdown-content details { margin-bottom: 1.25rem; }
+.markdown-content summary { margin-bottom: .75rem; cursor: pointer; }
+@media (max-width: 620px) {
+  .post-list li { grid-template-columns: 1fr; gap: .4rem; }
 }

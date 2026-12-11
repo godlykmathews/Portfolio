@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "react";
 import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
-import { Arrow } from "./components/UI.jsx";
+import { GitHubIcon } from "./components/UI.jsx";
 import { getAllPages, entryPaths, pages, siteUrl } from "./site.js";
 import { posts } from "./posts.js";
 import { Home, About, Projects } from "./pages/Profile.jsx";
@@ -16,7 +16,7 @@ function Navigation() {
       <header className="site-header">
         <nav className="site-nav" aria-label="Main navigation">
           <Link className="site-name" to="/" aria-label="Godly K Mathews — home">
-            Godly K Mathews<span aria-hidden="true">.</span>
+            <span className="monogram" aria-hidden="true">g.</span> Godly K Mathews
           </Link>
           <div className="nav-links">
             {pages.filter(({ path }) => path !== "/").map(({ path, name }) => (
@@ -33,7 +33,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <span>© {new Date().getFullYear()} Godly K Mathews</span>
-      <a className="text-link" href="https://github.com/godlykmathews">GitHub <Arrow /></a>
+      <a className="text-link" href="https://github.com/godlykmathews"><GitHubIcon /> GitHub</a>
     </footer>
   );
 }
@@ -46,7 +46,6 @@ function Layout() {
     document.title = page?.title || "Page not found — Godly K Mathews";
     const description = page?.description || "This page could not be found.";
     document.querySelector('meta[name="description"]').content = description;
-    document.querySelector('meta[name="robots"]').content = page ? "index, follow" : "noindex";
     document.querySelector('meta[property="og:title"]').content = document.title;
     document.querySelector('meta[property="og:description"]').content = description;
     document.querySelector('link[rel="canonical"]').href = `${siteUrl}${page?.path || path}`;
@@ -74,7 +73,7 @@ export function NotFound() {
       <p className="eyebrow">404</p>
       <h1>Page not found.</h1>
       <p className="lead">This page is no longer here.</p>
-      <Link className="text-link" to="/">Back to home <Arrow /></Link>
+      <Link className="text-link" to="/">Back to home</Link>
     </div>
   );
 }

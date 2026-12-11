@@ -7,6 +7,7 @@ import { readPosts } from "./blog.js";
 // Exercise real generated artifacts, including old bookmarks and social metadata.
 const posts = await readPosts(resolve("blog"));
 const pages = getAllPages(posts);
+assert.ok(posts.some((post) => post.slug === "building-a-document-assistant"), "Existing article");
 let checked = 0;
 for (const page of pages) {
   for (const path of entryPaths(page)) {
@@ -27,16 +28,15 @@ for (const page of pages) {
     checked++;
   }
 }
-const sitemap = await readFile("dist/sitemap.xml", "utf8");
-for (const page of pages)
-  assert.ok(sitemap.includes(`<loc>${siteUrl}${page.path}</loc>`));
-const feed = await readFile("dist/blog/feed.xml", "utf8");
-assert.ok(feed.includes(`${siteUrl}/blog/building-a-document-assistant`));
-assert.ok(!feed.includes("godly.is-a.dev"));
+const robots = await readFile("dist/robots.txt", "utf8");
+assert.deepEqual(robots.trim().split(/\r?\n/), ["User-agent: *", "Disallow: /"]);
+for (const path of ["sitemap.xml", "blog/feed.xml"]) {
+  await assert.rejects(access(resolve("dist", path)), { code: "ENOENT" });
+}
 await access(resolve("dist", "favicon.svg"));
 
 // Check what is actually shipped, including lazy-loaded articles and metadata.
-const privateContent = /mailto:|tel:\+?\d|wa\.me\/|@(gmail|outlook|yahoo)\.com|linkedin\.com|portrait|resume\.pdf|Kottayam|Kerala|Kochi|Kallooppara|Puthuppally|icfoss|Thinkvyne|Coxdo|College of Engineering/i;
+const privateContent = /mailto:|tel:\+?\d|wa\.me\/|\b[\w.%+-]+@[\w-]+(?:\.[\w-]+)+\b|linkedin\.com|portrait|resume\.pdf|Kottayam|Kerala|Kochi|Kallooppara|Puthuppally|icfoss|Thinkvyne|Coxdo|College of Engineering/i;
 const outputFiles = await readdir("dist", { recursive: true, withFileTypes: true });
 for (const file of outputFiles.filter((entry) => entry.isFile())) {
   const path = resolve(file.parentPath, file.name);
@@ -45,16 +45,26 @@ for (const file of outputFiles.filter((entry) => entry.isFile())) {
   if (/\.(html|js|css|xml|txt)$/i.test(file.name)) {
     const content = await readFile(path, "utf8");
     assert.ok(!privateContent.test(content), `Private content in ${path}`);
+    assert.ok(!/application\/rss\+xml|\/blog\/feed\.xml/i.test(content), `Feed in ${path}`);
+    if (file.name.endsWith(".html")) {
+      assert.match(content, /name="robots" content="noindex, nofollow"/, `Robots: ${path}`);
+      assert.match(content, /name="referrer" content="no-referrer"/, `Referrer: ${path}`);
+      const policy = content.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i);
+      assert.ok(policy, `Content Security Policy: ${path}`);
+      const directives = policy[1].replaceAll("&#39;", "'").split(/;\s*/);
+      for (const required of ["default-src 'none'", "script-src 'self'", "style-src 'self'", "base-uri 'none'", "form-action 'none'"]) {
+        assert.ok(directives.includes(required), `Missing ${required} in ${path}`);
+      }
+    }
   }
 }
 for (const route of ["resume", "contact", "education", "experience", "achievements", "skills", "open-source", "blog/icfoss-internship"]) {
-  assert.ok(!sitemap.includes(`<loc>${siteUrl}/${route}</loc>`), `Retired sitemap URL: ${route}`);
   for (const suffix of [".html", "/index.html"]) {
     await assert.rejects(access(resolve("dist", `${route}${suffix}`)), { code: "ENOENT" });
   }
 }
 const notFound = await readFile("dist/404.html", "utf8");
-assert.match(notFound, /name="robots" content="noindex"/);
+assert.match(notFound, /<title>Page not found/);
 console.log(
-  `Verified ${checked} static entry documents, ${pages.length} sitemap URLs, RSS, and privacy checks across all build artifacts.`,
+  `Verified ${checked} static entry documents, the blog archive, crawler policy, and production privacy and security settings.`,
 );

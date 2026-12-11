@@ -1,34 +1,13 @@
-// The owner confirmed these six projects. Keep new additions subject to review.
 export const projects = [
   {
-    id: "karyadhyaksha",
-    number: "01",
-    name: "Karyadhyaksha",
-    category: "Applied AI",
-    summary:
-      "A Malayalam and English document assistant that connects questions to answers, source documents, and page references.",
-    stack: ["FastAPI", "React", "BGE-M3", "Chroma"],
-    contribution:
-      "Built the document-processing and retrieval pipeline: OCR, text extraction, normalization, chunking, embeddings, and semantic search. Connected it to text and voice interfaces.",
-    status:
-      "Working prototype. Broader Malayalam evaluation, production security, monitoring, and performance benchmarking remain further work.",
-    links: [
-      {
-        label: "Source code",
-        url: "https://github.com/godlykmathews/karyadhyaksha-rag-assistant",
-      },
-    ],
-  },
-  {
     id: "delivery",
-    number: "02",
     name: "Digital Delivery",
-    category: "Web & mobile",
+    category: "Delivery operations",
     summary:
-      "A connected delivery workflow: a Flutter driver app, a React admin dashboard, and a Python backend.",
-    stack: ["Flutter", "React", "Python"],
+      "Ten drivers across four firms use this platform to record proof of delivery for more than 100 deliveries a day.",
+    stack: ["Flutter", "React", "FastAPI", "PostgreSQL"],
     contribution:
-      "Co-developed the driver app with offline synchronization and digital proof of delivery, alongside an admin dashboard for CSV uploads, invoice handling, and driver assignments.",
+      "I co-developed the Flutter driver app, React admin dashboard, and FastAPI backend. Drivers can collect signatures offline, and the app syncs queued records when their connection returns.",
     links: [
       {
         label: "Driver app",
@@ -45,15 +24,30 @@ export const projects = [
     ],
   },
   {
+    id: "karyadhyaksha",
+    name: "Karyadhyaksha",
+    category: "Document search",
+    summary:
+      "An office assistant that answers questions about Malayalam and English documents and cites the page each answer comes from.",
+    stack: ["FastAPI", "React", "BGE-M3", "Chroma"],
+    contribution:
+      "I built the backend that extracts text from scans, indexes passages, and retrieves them for answers. I added routing tests and made the answer pipeline reuse passages it had already retrieved.",
+    links: [
+      {
+        label: "Source code",
+        url: "https://github.com/godlykmathews/karyadhyaksha-rag-assistant",
+      },
+    ],
+  },
+  {
     id: "run-all-apps",
-    number: "03",
     name: "Run All Apps",
     category: "Developer tools",
     summary:
-      "Workspace commands, one click away. A VS Code extension that puts development commands in the status bar.",
+      "A VS Code extension that puts a workspace’s npm scripts and custom commands in the editor’s status bar.",
     stack: ["TypeScript", "VS Code API"],
     contribution:
-      "Built configurable status-bar buttons with support for custom commands, npm scripts, working directories, and terminal reuse.",
+      "I built configurable command buttons that pick up changes to workspace settings immediately. Each command can run in its own working directory and reuse an existing terminal.",
     links: [
       {
         label: "Source code",
@@ -62,32 +56,50 @@ export const projects = [
     ],
   },
   {
-    id: "khojbeen",
-    number: "04",
-    name: "Khojbeen Mandali",
-    category: "Web",
+    id: "fieldmate",
+    name: "Fieldmate",
+    category: "Local AI",
     summary:
-      "A custom Ghost theme for the NGO Khojbeen Mandali, with space for stories, resources, and the organisation’s work.",
-    stack: ["Ghost", "Handlebars", "CSS"],
+      "An offline voice assistant for asking questions about documents and turning conversations into notes and tasks.",
+    stack: ["Python", "FastAPI", "SQLite", "Ollama"],
     contribution:
-      "Built templates for posts, resources, and the organisation’s work, with contact and footer details configurable through Ghost.",
+      "I added checks that match citations to the original document text and used SQLite transactions to keep retried requests from creating duplicate notes or tasks.",
     links: [
       {
         label: "Source code",
-        url: "https://github.com/godlykmathews/khojbeen-mandali-theme",
+        url: "https://github.com/godlykmathews/Fieldmate",
+      },
+    ],
+  },
+  {
+    id: "parkavail",
+    name: "ParkAvail",
+    category: "Web applications",
+    summary:
+      "A parking directory that lets owners manage their listings and lets drivers look up parking by district.",
+    stack: ["Node.js", "Express", "MongoDB"],
+    contribution:
+      "I worked on the owner portal and the Express API for looking up parking records by district or by an individual listing’s ID.",
+    links: [
+      {
+        label: "Owner portal",
+        url: "https://github.com/godlykmathews/Park-Avail-Admin",
+      },
+      {
+        label: "Backend",
+        url: "https://github.com/godlykmathews/ParkAvailBackend",
       },
     ],
   },
   {
     id: "agriculture",
-    number: "05",
     name: "Plant Monitoring",
-    category: "Applied AI & hardware",
+    category: "Field monitoring",
     summary:
-      "Plant Disease Detection & Smart Spray Assistant: software connecting plant monitoring, treatment guidance, and spray controls.",
+      "A dashboard that shows farmers which diseases the field system detected and whether the affected plants have been sprayed.",
     stack: ["Python", "React", "Raspberry Pi", "ESP32"],
     contribution:
-      "Built the software backend and dashboard, working with teammates on the hardware. The dashboard displays disease events, Gemma-generated treatment guidance, and spray status, with controls to trigger treatment.",
+      "I built the software backend and React dashboard for a team working on field sensors and spray controls. The dashboard shows disease events and spray status together and lets farmers request guidance for a specific event.",
     links: [
       {
         label: "Source code",
@@ -96,15 +108,30 @@ export const projects = [
     ],
   },
   {
-    id: "prabhatha-vachanam",
-    number: "06",
-    name: "Prabhatha Vachanam",
-    category: "Mobile",
+    id: "khojbeen",
+    name: "Khojbeen Mandali",
+    category: "Publishing tools",
     summary:
-      "An app for daily and random Bible verses, with saved favourites and shareable verse images.",
+      "A Ghost theme that helps the NGO Khojbeen Mandali publish fieldwork, resources, and stories.",
+    stack: ["Ghost", "Handlebars", "CSS"],
+    contribution:
+      "I built reusable page templates and exposed theme settings in Ghost Admin so the editorial team can update the site without editing code.",
+    links: [
+      {
+        label: "Source code",
+        url: "https://github.com/godlykmathews/khojbeen-mandali-theme",
+      },
+    ],
+  },
+  {
+    id: "prabhatha-vachanam",
+    name: "Prabhatha Vachanam",
+    category: "Mobile applications",
+    summary:
+      "A mobile app for reading a daily Bible verse, saving favourites, and sharing a verse as an image.",
     stack: ["Flutter", "Dart"],
     contribution:
-      "Built a mobile experience for reading verses, keeping favourites locally, and creating images to share.",
+      "I added on-device storage for favourite verses and an image export that captures the verse and its background together.",
     links: [
       {
         label: "Source code",

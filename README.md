@@ -21,19 +21,21 @@ npm run build
 npm run check:build
 ```
 
-Deploy `dist/` as a replacement for the previous static output. Remove stale files on the host so retired downloads and pages do not remain accessible. The build generates page entry documents, supported legacy `.html` entry points, metadata, RSS, and a sitemap.
+Deploy `dist/` as a replacement for the previous static output. An incremental upload can leave retired files such as the old RSS feed, sitemap, and downloads on the host. The build generates entry documents for current pages and supported legacy `.html` URLs.
 
 ## Content
 
-- `src/projects.js`: six confirmed projects, with Karyadhyaksha first.
-- `src/pages/Profile.jsx`: home, work, and a short professional introduction.
-- `blog/*.md`: technical notes with YAML metadata, sanitized at build time.
-- `src/site.js`: domain and active routes.
+- `src/projects.js` holds the selected projects and links to their source.
+- `src/pages/Profile.jsx` renders the home, work, and about pages.
+- `blog/*.md` contains published notes. The build sanitizes each article before bundling it for the read-only blog.
+- `src/site.js` defines the domain and page routes.
 
-Keep personal images, direct contact information, location, education and employment history, and résumé downloads out of the public site. The build verification scans generated pages, bundles, and feeds for previously removed content and checks that retired assets and routes are absent.
+## Privacy and security
+
+The portfolio publishes professional project details and code links. Build verification checks pages, bundled content, and assets for previously removed personal information, résumé files, and contact pages.
+
+`robots.txt` asks every crawler to skip the site. Every HTML entry also carries `noindex, nofollow`. Crawlers can ignore these requests and read public pages. The production Content Security Policy restricts scripts, styles, images, fonts, and network connections to the same origin and blocks form submissions. Outbound links use a no-referrer policy.
 
 ## Stack
 
-React, React Router, Vite, plain CSS, and self-hosted DM Sans. The blog uses Marked, YAML, and sanitize-html. No analytics, external font requests, or image services.
-
-See [redesign notes](docs/REDESIGN.md) for the design and privacy scope.
+React, React Router, Vite, plain CSS, and self-hosted typography. The blog uses Marked, YAML, and sanitize-html.

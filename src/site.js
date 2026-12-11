@@ -2,15 +2,15 @@ export const siteUrl = "https://godlykmathews.tech";
 
 export const pages = [
   {
-    path: "/", name: "Home", title: "Godly K Mathews — Developer", component: "Home", legacy: "/index.html",
+    path: "/", name: "Home", title: "Godly K Mathews — Software Engineer", component: "Home", legacy: "/index.html",
     description: "Selected software projects and technical notes by Godly K Mathews.",
   },
   {
-    path: "/projects", name: "Work", component: "Projects",
+    path: "/projects", name: "Projects", component: "Projects",
     description: "Web applications, mobile apps, and developer tools by Godly K Mathews.",
   },
   {
-    path: "/blog", name: "Writing", component: "Blog", legacy: "/blog/index.html",
+    path: "/blog", name: "Blog", component: "Blog", legacy: "/blog/index.html",
     description: "Notes on building software, document AI, and open source.",
   },
   {

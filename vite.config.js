@@ -21,45 +21,31 @@ const escape = (value) =>
       })[character],
   );
 
-function rss(posts) {
-  const items = posts
-    .map((post) => {
-      const url = `${siteUrl}/blog/${post.slug}`;
-      const categories = post.tags
-        .map((tag) => `<category>${escape(tag)}</category>`)
-        .join("");
-      return `<item><title>${escape(post.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate><description>${escape(post.summary || post.title)}</description>${categories}</item>`;
-    })
-    .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
-<title>Godly K Mathews — Blog</title><link>${siteUrl}/blog</link>
-<description>Notes and project updates by Godly K Mathews.</description><language>en</language>
-<atom:link href="${siteUrl}/blog/feed.xml" rel="self" type="application/rss+xml" />
-${items}
-</channel></rss>`;
-}
+const contentSecurityPolicy = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "font-src 'self'",
+  "img-src 'self'",
+  "connect-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
 
 export default defineConfig({
+  build: { assetsInlineLimit: 0 },
   plugins: [
     react(),
     markdownBlog(blogDirectory),
     {
-      name: "static-pages-and-feed",
-      configureServer(server) {
-        server.middlewares.use(async (request, response, next) => {
-          if (request.url?.split("?")[0] !== "/blog/feed.xml") return next();
-          try {
-            const posts = await readPosts(blogDirectory);
-            response.setHeader(
-              "Content-Type",
-              "application/rss+xml; charset=utf-8",
-            );
-            response.end(rss(posts));
-          } catch (error) {
-            next(error);
-          }
-        });
+      name: "static-pages",
+      apply: "build",
+      transformIndexHtml() {
+        return [{
+          tag: "meta",
+          attrs: { "http-equiv": "Content-Security-Policy", content: contentSecurityPolicy },
+          injectTo: "head-prepend",
+        }];
       },
       async writeBundle(options) {
         const posts = await readPosts(blogDirectory);
@@ -96,15 +82,10 @@ export default defineConfig({
             await writeFile(output, html);
           }
         }
-        const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${allPages.map((page) => `<url><loc>${siteUrl}${page.path}</loc></url>`).join("")}</urlset>`;
-        await writeFile(resolve(outDir, "sitemap.xml"), sitemap);
         await writeFile(
           resolve(outDir, "404.html"),
-          template
-            .replace(/<title>.*?<\/title>/, "<title>Page not found — Godly K Mathews</title>")
-            .replace('name="robots" content="index, follow"', 'name="robots" content="noindex"'),
+          template.replace(/<title>.*?<\/title>/, "<title>Page not found — Godly K Mathews</title>"),
         );
-        await writeFile(resolve(outDir, "blog/feed.xml"), rss(posts));
       },
     },
   ],
