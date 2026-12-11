@@ -1,0 +1,124 @@
+import { Link } from "react-router";
+import { projects } from "../projects.js";
+import "../css/resume-sections.css";
+
+const skills = [
+  {
+    name: "Mobile & web apps",
+    icon: "interfaces",
+    description: "Interfaces for drivers in the field and teams back at the office.",
+    tools: ["Flutter & Dart", "React", "Offline sync"],
+    project: "delivery",
+  },
+  {
+    name: "Backend systems",
+    icon: "systems",
+    description: "APIs and storage for everything from delivery records to local voice notes.",
+    tools: ["Python & FastAPI", "PostgreSQL", "SQLite"],
+    project: "fieldmate",
+  },
+  {
+    name: "Document AI",
+    icon: "documents",
+    description: "Search tools that find answers in scanned documents and cite the source.",
+    tools: ["Tesseract OCR", "BGE-M3", "Chroma"],
+    project: "karyadhyaksha",
+  },
+];
+
+function Arrow({ className }) {
+  return <span className={className} aria-hidden="true">↗</span>;
+}
+
+function SkillIcon({ name }) {
+  const icons = {
+    interfaces: <><path d="M14 24H4V6h23v6M4 10h23" /><rect x="17" y="15" width="12" height="16" rx="2" /><path d="M22 27h2" /></>,
+    systems: <><ellipse cx="16" cy="8" rx="11" ry="4" /><path d="M5 8v16c0 5.3 22 5.3 22 0V8M5 16c0 5.3 22 5.3 22 0" /></>,
+    documents: <><path d="m16 4 13 7-13 7-13-7 13-7Zm-13 13 13 7 13-7M3 23l13 7 13-7" /></>,
+  };
+  return (
+    <svg viewBox="0 0 34 34" className="resume-skill-icon" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {icons[name]}
+    </svg>
+  );
+}
+
+export function Expertise() {
+  return (
+    <section id="skills" className="resume-expertise" aria-labelledby="skills-title">
+      <h2 id="skills-title" className="resume-section-title">What I build.</h2>
+      <div className="resume-skill-grid">
+        {skills.map((skill) => (
+          <article key={skill.name} className="resume-skill">
+            <SkillIcon name={skill.icon} />
+            <h3>{skill.name}</h3>
+            <p>{skill.description}</p>
+            <ul>{skill.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+            <Link to={`/projects#${skill.project}`} className="resume-card-link" aria-label={`See a project featuring ${skill.name.toLowerCase()}`}>
+              <Arrow />
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function DeliveryPreview() {
+  return (
+    <div className="resume-preview resume-delivery-preview" aria-hidden="true">
+      <div className="resume-ticket">
+        <div className="resume-ticket-head"><span>Digital Delivery</span><span>↗</span></div>
+        <div className="resume-ticket-body">
+          <strong>Proof of<br />delivery.</strong>
+          <div className="resume-signature">
+            <svg viewBox="0 0 150 40" fill="none"><path d="M3 31C20 26 39 16 49 6c9-10 9-1 4 6L31 36c12-11 26-24 23-17l-6 11c9-9 17-14 14-8-1 4-2 8 2 7 7-4 12-11 12-6-1 4 4 4 9 1 8-5 7-1 13-3 11-3 19-5 37-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </div>
+        </div>
+        <div className="resume-ticket-foot"><span>✓</span> Signature saved</div>
+      </div>
+    </div>
+  );
+}
+
+function SearchPreview() {
+  return (
+    <div className="resume-preview resume-search-preview" aria-hidden="true">
+      <div className="resume-doc-stack">
+        <div className="resume-doc-cover">
+          <div className="resume-doc-head"><span>Karyadhyaksha</span><span>⌕</span></div>
+          <strong>Search<br />with sources.</strong>
+          <div className="resume-doc-lines"><i /><i /><i /></div>
+          <div className="resume-doc-foot">Malayalam / English</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const previews = { delivery: DeliveryPreview, karyadhyaksha: SearchPreview };
+
+export function SelectedWork() {
+  return (
+    <section id="work" className="resume-work" aria-labelledby="selected-work">
+      <header className="resume-work-heading">
+        <h2 className="resume-section-title" id="selected-work">Selected work.</h2>
+        <Link to="/projects" className="resume-all-projects">All projects <Arrow /></Link>
+      </header>
+      {projects.filter((project) => previews[project.id]).map((project) => {
+        const Preview = previews[project.id];
+        return (
+          <article key={project.id} className="resume-project-row">
+            <div className="resume-project-copy">
+              <p className="resume-project-category">{project.category}</p>
+              <h3>{project.name}</h3>
+              <p className="resume-project-description">{project.summary}</p>
+              <Link to={`/projects#${project.id}`} className="resume-project-link" aria-label={`View ${project.name} project details`}>View project <Arrow /></Link>
+            </div>
+            <Preview />
+          </article>
+        );
+      })}
+    </section>
+  );
+}

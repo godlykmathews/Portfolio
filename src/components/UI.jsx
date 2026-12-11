@@ -1,3 +1,19 @@
+export function NorthEastIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 19 19 5M6 5h13v13" />
+    </svg>
+  );
+}
+
+export function DownloadIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+    </svg>
+  );
+}
+
 export function GitHubIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18" fill="currentColor">

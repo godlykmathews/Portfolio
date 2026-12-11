@@ -1,9 +1,10 @@
 export const siteUrl = "https://godlykmathews.tech";
+export const resumeUrl = "/godly-k-mathews-resume.pdf";
 
 export const pages = [
   {
     path: "/", name: "Home", title: "Godly K Mathews — Software Engineer", component: "Home", legacy: "/index.html",
-    description: "Selected software projects and technical notes by Godly K Mathews.",
+    description: "Godly K Mathews’s engineering résumé, skills, and selected work in mobile apps, document search, and developer tools.",
   },
   {
     path: "/projects", name: "Projects", component: "Projects",

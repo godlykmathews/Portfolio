@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "react";
 import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
-import { GitHubIcon } from "./components/UI.jsx";
+import { GitHubIcon, NorthEastIcon } from "./components/UI.jsx";
 import { getAllPages, entryPaths, pages, siteUrl } from "./site.js";
 import { posts } from "./posts.js";
 import { Home, About, Projects } from "./pages/Profile.jsx";
@@ -16,13 +16,16 @@ function Navigation() {
       <header className="site-header">
         <nav className="site-nav" aria-label="Main navigation">
           <Link className="site-name" to="/" aria-label="Godly K Mathews — home">
-            <span className="monogram" aria-hidden="true">g.</span> Godly K Mathews
+            Godly<span>.</span>
           </Link>
           <div className="nav-links">
-            {pages.filter(({ path }) => path !== "/").map(({ path, name }) => (
-              <NavLink key={path} to={path}>{name}</NavLink>
+            {[
+              ["/", "Résumé"], ["/projects", "Work"], ["/about", "About"], ["/blog", "Writing"],
+            ].map(([path, label]) => (
+              <NavLink key={path} to={path} end={path === "/"}>{label}</NavLink>
             ))}
           </div>
+          <a className="talk-link" href="mailto:work.godlykm@gmail.com">Let’s talk <NorthEastIcon /></a>
         </nav>
       </header>
     </>
@@ -32,8 +35,14 @@ function Navigation() {
 function Footer() {
   return (
     <footer className="site-footer">
-      <span>© {new Date().getFullYear()} Godly K Mathews</span>
-      <a className="text-link" href="https://github.com/godlykmathews"><GitHubIcon /> GitHub</a>
+      <div className="footer-contact">
+        <p className="kicker"><span />Get in touch</p>
+        <a className="footer-email" href="mailto:work.godlykm@gmail.com">work.godlykm@gmail.com <NorthEastIcon /></a>
+      </div>
+      <div className="footer-meta">
+        <span>© {new Date().getFullYear()} Godly K Mathews</span>
+        <a className="inline-arrow" href="https://github.com/godlykmathews"><GitHubIcon /> GitHub <NorthEastIcon /></a>
+      </div>
     </footer>
   );
 }
@@ -59,7 +68,7 @@ function Layout() {
     else window.scrollTo(0, 0);
   }, [pathname, hash]);
 
-  return <><Navigation /><main id="main" tabIndex={-1}><Outlet /></main><Footer /></>;
+  return <><Navigation /><main id="main" className={pathname === "/" ? "resume-page" : "inner-page"} tabIndex={-1}><Outlet /></main><Footer /></>;
 }
 
 function LegacyRedirect({ to }) {

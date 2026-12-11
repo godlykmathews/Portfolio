@@ -4,14 +4,14 @@ export const projects = [
     name: "Digital Delivery",
     category: "Delivery operations",
     summary:
-      "Ten drivers across four firms use this platform to record proof of delivery for more than 100 deliveries a day.",
+      "Pharmaceutical distributors use Digital Delivery at their offices in Kochi and Idukki, Kerala. Each day, 20+ drivers across four firms record proof of delivery for more than 100 deliveries.",
     stack: ["Flutter", "React", "FastAPI", "PostgreSQL"],
     contribution:
       "I co-developed the Flutter driver app, React admin dashboard, and FastAPI backend. Drivers can collect signatures offline, and the app syncs queued records when their connection returns.",
     links: [
       {
-        label: "Driver app",
-        url: "https://github.com/godlykmathews/Dlive-Driver-App",
+        label: "zedwell.com",
+        url: "https://zedwell.com",
       },
       {
         label: "Admin dashboard",

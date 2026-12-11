@@ -1,76 +1,19 @@
 import { Link } from "react-router";
-import { LatestPosts } from "./Blog.jsx";
-import { GitHubIcon } from "../components/UI.jsx";
+import { Introduction, ResumeHero } from "../components/ResumeHero.jsx";
+import { Expertise, SelectedWork } from "../components/ResumeSections.jsx";
 import { projects } from "../projects.js";
 
 function Stack({ items }) {
   return <ul className="stack" aria-label="Technologies">{items.map((item) => <li key={item}>{item}</li>)}</ul>;
 }
 
-function DeliveryFlow() {
-  return (
-    <figure className="delivery-flow" aria-label="Delivery workflow. The driver app saves signed records locally. When connectivity returns, it syncs them to the delivery API.">
-      <div className="flow-diagram" aria-hidden="true">
-        <div className="flow-end">
-          <span className="flow-label">On device</span>
-          <div className="flow-node">
-            <svg viewBox="0 0 32 32" fill="none"><rect x="8" y="3" width="16" height="26" rx="3" /><path d="m11 15 3 3 7-7M14 25h4" /></svg>
-            <strong>Driver app</strong>
-            <small>Save signature</small>
-          </div>
-        </div>
-        <div className="flow-bridge"><span>sync</span><i /></div>
-        <div className="flow-end">
-          <span className="flow-label">On reconnect</span>
-          <div className="flow-node">
-            <svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="7" rx="10" ry="4" /><path d="M6 7v17c0 5.3 20 5.3 20 0V7M6 15.5c0 5.3 20 5.3 20 0" /></svg>
-            <strong>Delivery API</strong>
-            <small>Store record</small>
-          </div>
-        </div>
-      </div>
-    </figure>
-  );
-}
-
 export function Home() {
-  const [delivery, ...otherProjects] = projects;
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title">Software<br /><em>engineer.</em></h1>
-        <div className="hero-intro">
-          <p>I’m Godly K Mathews. I build mobile apps that work offline, document search tools that cite their sources, and extensions for developers.</p>
-          <a className="text-link github-link" href="https://github.com/godlykmathews"><GitHubIcon /> GitHub profile</a>
-        </div>
-      </section>
-      <section className="home-section" id="selected-work" aria-labelledby="work-title">
-        <div className="section-heading">
-          <h2 id="work-title">Selected work</h2>
-          <Link className="text-link" to="/projects">All projects</Link>
-        </div>
-        <article className="featured-project">
-          <div className="featured-copy">
-            <p className="eyebrow">{delivery.category}</p>
-            <h3><Link to={`/projects#${delivery.id}`}>{delivery.name}</Link></h3>
-            <p className="project-summary">{delivery.summary}</p>
-            <Stack items={delivery.stack} />
-            <Link className="text-link" to={`/projects#${delivery.id}`}>Project details</Link>
-          </div>
-          <DeliveryFlow />
-        </article>
-        <div className="other-projects">
-          {otherProjects.slice(0, 2).map((project) => (
-            <article className="work-card" key={project.id}>
-              <p className="eyebrow">{project.category}</p>
-              <h3><Link to={`/projects#${project.id}`}>{project.name}</Link></h3>
-              <p className="project-summary">{project.summary}</p>
-              <Stack items={project.stack} />
-            </article>
-          ))}
-        </div>
-      </section>
-      <LatestPosts />
+      <ResumeHero />
+      <Introduction />
+      <Expertise />
+      <SelectedWork />
     </>
   );
 }
