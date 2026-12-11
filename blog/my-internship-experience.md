@@ -1,7 +1,6 @@
 ---
 title: "My Internship Experience at International Centre for Free and Open Source Software, Trivandrum"
 date: 2026-12-11
-summary: A summer building Karyadhyaksha, a Malayalam document assistant, and learning to trace AI answers back to their source pages.
 originalUrl: https://medium.com/@godlykmathews/my-internship-experience-at-international-centre-for-free-and-open-source-software-trivandrum-212eaad77a54
 ---
 
