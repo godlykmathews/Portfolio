@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { projects } from "../projects.js";
-import { skills } from "../skills.js";
+import { developmentTools, skills } from "../skills.js";
 import "../css/resume-sections.css";
 
 function Arrow({ className }) {
@@ -38,6 +38,10 @@ export function Expertise() {
           </article>
         ))}
       </div>
+      <p className="resume-tools">
+        <strong>{developmentTools.name}</strong>
+        <span>{developmentTools.tools.join(", ")}</span>
+      </p>
     </section>
   );
 }

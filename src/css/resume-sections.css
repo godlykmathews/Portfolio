@@ -59,6 +59,12 @@
 .skill-projects a { display: inline-block; padding-block: .4rem; font-size: .9rem; }
 .resume-skill:first-child a:hover { color: white; }
 .skill-projects a:focus-visible { outline-color: currentColor; }
+.resume-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-top: 1.5rem;
+}
 .resume-work-heading {
   display: flex;
   flex-wrap: wrap;

@@ -1,7 +1,7 @@
 import { Introduction, ResumeHero } from "../components/ResumeHero.jsx";
 import { Expertise, SelectedWork } from "../components/ResumeSections.jsx";
 import { projects } from "../projects.js";
-import { skills } from "../skills.js";
+import { developmentTools, skills } from "../skills.js";
 
 function Stack({ items }) {
   return <ul className="stack" aria-label="Technologies">{items.map((item) => <li key={item}>{item}</li>)}</ul>;
@@ -60,7 +60,7 @@ export function About() {
       <section className="about-section">
         <h2>Technical skills</h2>
         <dl className="toolkit">
-          {skills.map((skill) => (
+          {[...skills, developmentTools].map((skill) => (
             <div key={skill.name}><dt>{skill.name}</dt><dd>{skill.tools.join(", ")}</dd></div>
           ))}
         </dl>
