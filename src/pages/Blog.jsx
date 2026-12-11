@@ -50,7 +50,7 @@ export function Blog() {
   return (
     <>
       <div className="page-heading">
-        <h1>Blog<span className="period">.</span></h1>
+        <h1>Blog</h1>
         <p className="lead">
           Technical notes from my projects.
         </p>

@@ -23,7 +23,7 @@ function SkillIcon({ name }) {
 export function Expertise() {
   return (
     <section id="skills" className="resume-expertise" aria-labelledby="skills-title">
-      <h2 id="skills-title" className="resume-section-title">Technical skills.</h2>
+      <h2 id="skills-title" className="resume-section-title">Technical skills</h2>
       <div className="resume-skill-grid">
         {skills.map((skill) => (
           <article key={skill.name} className="resume-skill">
@@ -80,7 +80,7 @@ export function SelectedWork() {
   return (
     <section id="work" className="resume-work" aria-labelledby="selected-work">
       <header className="resume-work-heading">
-        <h2 className="resume-section-title" id="selected-work">Selected projects.</h2>
+        <h2 className="resume-section-title" id="selected-work">Projects</h2>
         <Link to="/projects" className="resume-all-projects">All projects <Arrow /></Link>
       </header>
       {projects.filter((project) => previews[project.id]).map((project) => {

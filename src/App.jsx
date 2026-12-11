@@ -20,12 +20,12 @@ function Navigation() {
           </Link>
           <div className="nav-links">
             {[
-              ["/", "Résumé"], ["/projects", "Projects"], ["/about", "About"], ["/blog", "Blog"],
+              ["/", "Home"], ["/projects", "Projects"], ["/about", "About"], ["/blog", "Blog"],
             ].map(([path, label]) => (
               <NavLink key={path} to={path} end={path === "/"}>{label}</NavLink>
             ))}
           </div>
-          <a className="talk-link" href="mailto:work.godlykm@gmail.com">Let’s talk <NorthEastIcon /></a>
+          <a className="talk-link" href="mailto:work.godlykm@gmail.com">Email me <NorthEastIcon /></a>
         </nav>
       </header>
     </>

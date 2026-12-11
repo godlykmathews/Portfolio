@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#2a55f5"/><text x="10" y="45" font-family="Georgia,serif" font-size="47" font-style="italic" fill="white">g.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Godly K Mathews</title>
+  <rect width="64" height="64" rx="12" fill="#2a55f5"/>
+  <path fill="#fff" d="M32 6C36 22 42 28 58 32C42 36 36 42 32 58C28 42 22 36 6 32C22 28 28 22 32 6Z"/>
+</svg>

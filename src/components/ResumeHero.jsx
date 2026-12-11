@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { DownloadIcon, NorthEastIcon } from "./UI.jsx";
+import { DownloadIcon } from "./UI.jsx";
 import { resumeUrl } from "../site.js";
 import "../css/resume-hero.css";
 
@@ -32,11 +32,10 @@ export function ResumeHero() {
     <section className="resume-hero" aria-labelledby="hero-title">
       <div className="hero-grain" aria-hidden="true" />
       <div className="hero-copy">
-        <p className="kicker"><span />Godly K Mathews / Résumé</p>
-        <h1 id="hero-title" aria-label="Software development engineer.">
-          <span>Software</span>
-          <span className="hero-blue">development</span>
-          <span>engineer.<i className="title-spark" aria-hidden="true" /></span>
+        <p className="kicker"><span />Computer science student</p>
+        <h1 id="hero-title" aria-label="Godly K Mathews">
+          <span>Godly K</span>
+          <span className="hero-blue">Mathews<i className="title-spark" aria-hidden="true" /></span>
         </h1>
         <div className="hero-actions">
           <a className="action-button" href={resumeUrl} download>Download résumé <DownloadIcon /></a>
@@ -44,21 +43,6 @@ export function ResumeHero() {
         </div>
       </div>
       <StackIllustration />
-    </section>
-  );
-}
-
-export function Introduction() {
-  return (
-    <section className="resume-intro" aria-labelledby="intro-title">
-      <div>
-        <p className="intro-greeting">Hi, I’m</p>
-        <h2 id="intro-title">Godly K Mathews<span>.</span></h2>
-      </div>
-      <div className="intro-copy">
-        <p>I co-developed a delivery app used by <em>20+ drivers</em> each day and built a VS Code extension for running project scripts.</p>
-        <Link className="inline-arrow" to="/about">More about me <NorthEastIcon /></Link>
-      </div>
     </section>
   );
 }
