@@ -2,6 +2,8 @@
 .post-list li { display: grid; grid-template-columns: minmax(6.5rem, 1fr) 4fr; gap: 1.5rem; align-items: baseline; padding: 1.4rem 0; border-top: 1px solid var(--line); }
 .post-list li:last-child { border-bottom: 1px solid var(--line); }
 .post-date { color: var(--muted); font: .82rem/1.6 var(--mono); }
+.post-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .7rem; }
+.post-source { color: var(--muted); font-size: .8rem; }
 .post-title { font-size: 1.5rem; letter-spacing: -.035em; }
 .post-title a { display: inline-block; padding-block: .28rem; text-decoration: none; }
 .post-title a:hover { text-decoration: underline; }

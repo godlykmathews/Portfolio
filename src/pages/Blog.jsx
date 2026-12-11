@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { posts } from "../posts.js";
+import { mediumPosts } from "../medium-posts.js";
+
+const archivePosts = [...posts, ...mediumPosts].sort((a, b) => b.date.localeCompare(a.date));
 
 const formatDate = (date) =>
   new Intl.DateTimeFormat("en-GB", {
@@ -14,13 +17,16 @@ function PostList({ items }) {
   return (
     <ul className="post-list">
       {items.map((post) => (
-        <li key={post.slug}>
-          <time className="post-date" dateTime={post.date}>
-            {formatDate(post.date)}
-          </time>
+        <li key={post.url ?? post.slug}>
+          <div className="post-meta">
+            <time className="post-date" dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.url && <span className="post-source">Medium</span>}
+          </div>
           <div>
             <h3 className="post-title">
-              <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+              {post.url
+                ? <a href={post.url}>{post.title}</a>
+                : <Link to={`/blog/${post.slug}`}>{post.title}</Link>}
             </h3>
             {post.summary && <p className="post-summary">{post.summary}</p>}
           </div>
@@ -45,14 +51,14 @@ export function LatestPosts() {
 
 export function Blog() {
   const years = [
-    ...new Set(posts.map((post) => post.date.slice(0, 4))),
+    ...new Set(archivePosts.map((post) => post.date.slice(0, 4))),
   ];
   return (
     <>
       <div className="page-heading">
         <h1>Blog</h1>
         <p className="lead">
-          Technical notes from my projects.
+          Project notes and articles from <a href="https://medium.com/@godlykmathews">my Medium profile</a>.
         </p>
       </div>
       {years.length ? (
@@ -60,7 +66,7 @@ export function Blog() {
           <section className="writing-year" key={year} aria-labelledby={`year-${year}`}>
             <h2 id={`year-${year}`}>{year}</h2>
             <PostList
-              items={posts.filter((post) =>
+              items={archivePosts.filter((post) =>
                 post.date.startsWith(year),
               )}
             />

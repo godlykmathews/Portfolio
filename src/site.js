@@ -12,7 +12,7 @@ export const pages = [
   },
   {
     path: "/blog", name: "Blog", component: "Blog", legacy: "/blog/index.html",
-    description: "Engineering notes from Godly K Mathews’s software projects.",
+    description: "Project notes and articles by Godly K Mathews, including posts published on Medium.",
   },
   {
     path: "/about", name: "About", component: "About",
