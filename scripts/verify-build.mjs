@@ -51,6 +51,10 @@ const publicArticleUrl = "https://medium.com/@godlykmathews/my-first-internship-
 const privateContent = /mailto:|tel:\+?\d|wa\.me\/|\b[\w.%+-]+@[\w-]+(?:\.[\w-]+)+\b|linkedin\.com|portrait|resume\.pdf|Kottayam|Kerala|Kochi|Kallooppara|Puthuppally|icfoss|Thinkvyne|Coxdo|College of Engineering/i;
 const outputFiles = await readdir("dist", { recursive: true, withFileTypes: true });
 const publicArticlePhrases = new Map([
+  ["my-internship-experience", [
+    "the Language Technology Department at ICFOSS in Thiruvananthapuram",
+    "Thanks to the Language Technology team at ICFOSS, my mentors",
+  ]],
   ["my-first-internship", ["When I joined <strong>Thinkvyne Digital</strong> as a"]],
   ["my-project-journey", [
     "Technical HSS Puthuppally Website",
