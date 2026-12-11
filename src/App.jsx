@@ -20,7 +20,7 @@ function Navigation() {
           </Link>
           <div className="nav-links">
             {[
-              ["/", "Résumé"], ["/projects", "Work"], ["/about", "About"], ["/blog", "Writing"],
+              ["/", "Résumé"], ["/projects", "Projects"], ["/about", "About"], ["/blog", "Blog"],
             ].map(([path, label]) => (
               <NavLink key={path} to={path} end={path === "/"}>{label}</NavLink>
             ))}

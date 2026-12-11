@@ -18,12 +18,12 @@ export const projects = [
   {
     id: "karyadhyaksha",
     name: "Karyadhyaksha",
-    category: "Document search",
+    category: "Machine learning",
     summary:
-      "An office assistant that answers questions about Malayalam and English documents and cites the page each answer comes from.",
+      "A language model answers questions about Malayalam and English documents and cites the source pages.",
     stack: ["FastAPI", "React", "BGE-M3", "Chroma"],
     contribution:
-      "I built the backend that extracts text from scans, indexes passages, and retrieves them for answers. I added routing tests and made the answer pipeline reuse passages it had already retrieved.",
+      "I built the FastAPI service that extracts scanned text with Tesseract, indexes passages in Chroma, and retrieves them for the model. I added tests for request routing and reused search results during answer generation.",
     links: [
       {
         label: "Source code",
@@ -50,7 +50,7 @@ export const projects = [
   {
     id: "fieldmate",
     name: "Fieldmate",
-    category: "Local AI",
+    category: "Machine learning",
     summary:
       "An offline voice assistant for asking questions about documents and turning conversations into notes and tasks.",
     stack: ["Python", "FastAPI", "SQLite", "Ollama"],

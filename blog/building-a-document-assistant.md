@@ -1,7 +1,7 @@
 ---
 title: Building a document assistant
 date: 2026-09-29
-summary: Turning documents into searchable text, useful answers, and traceable sources.
+summary: How Karyadhyaksha retrieves passages from Malayalam and English documents and cites the source pages.
 tags: [rag, open-source]
 ---
 

@@ -33,14 +33,14 @@ export function ResumeHero() {
       <div className="hero-grain" aria-hidden="true" />
       <div className="hero-copy">
         <p className="kicker"><span />Godly K Mathews / Résumé</p>
-        <h1 id="hero-title" aria-label="Full-stack software engineer.">
-          <span>Full-stack</span>
-          <span className="hero-blue">software</span>
+        <h1 id="hero-title" aria-label="Software development engineer.">
+          <span>Software</span>
+          <span className="hero-blue">development</span>
           <span>engineer.<i className="title-spark" aria-hidden="true" /></span>
         </h1>
         <div className="hero-actions">
           <a className="action-button" href={resumeUrl} download>Download résumé <DownloadIcon /></a>
-          <Link className="work-jump" to="/#work">View work <span aria-hidden="true">↓</span></Link>
+          <Link className="work-jump" to="/#work">View projects <span aria-hidden="true">↓</span></Link>
         </div>
       </div>
       <StackIllustration />
@@ -56,7 +56,7 @@ export function Introduction() {
         <h2 id="intro-title">Godly K Mathews<span>.</span></h2>
       </div>
       <div className="intro-copy">
-        <p>Software engineer building <em>fast</em> web apps, <em>scalable</em> backends, and tools for developers.</p>
+        <p>I co-developed a delivery app used by <em>20+ drivers</em> each day and built a VS Code extension for running project scripts.</p>
         <Link className="inline-arrow" to="/about">More about me <NorthEastIcon /></Link>
       </div>
     </section>

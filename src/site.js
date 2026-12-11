@@ -3,8 +3,8 @@ export const resumeUrl = "/godly-k-mathews-resume.pdf";
 
 export const pages = [
   {
-    path: "/", name: "Home", title: "Godly K Mathews — Software Engineer", component: "Home", legacy: "/index.html",
-    description: "Godly K Mathews’s engineering résumé, skills, and selected work in mobile apps, document search, and developer tools.",
+    path: "/", name: "Home", title: "Godly K Mathews — Software Development Engineer", component: "Home", legacy: "/index.html",
+    description: "Godly K Mathews’s software development portfolio and résumé. Projects include delivery software, language model applications, and VS Code extensions.",
   },
   {
     path: "/projects", name: "Projects", component: "Projects",
@@ -12,7 +12,7 @@ export const pages = [
   },
   {
     path: "/blog", name: "Blog", component: "Blog", legacy: "/blog/index.html",
-    description: "Notes on building software, document AI, and open source.",
+    description: "Engineering notes from Godly K Mathews’s software projects.",
   },
   {
     path: "/about", name: "About", component: "About",

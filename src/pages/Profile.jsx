@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Introduction, ResumeHero } from "../components/ResumeHero.jsx";
 import { Expertise, SelectedWork } from "../components/ResumeSections.jsx";
 import { projects } from "../projects.js";
+import { skills } from "../skills.js";
 
 function Stack({ items }) {
   return <ul className="stack" aria-label="Technologies">{items.map((item) => <li key={item}>{item}</li>)}</ul>;
@@ -23,7 +24,6 @@ export function Projects() {
     <>
       <header className="page-heading">
         <h1>Projects<span className="period">.</span></h1>
-        <p className="lead">What I built, how it works, and where to read the code.</p>
       </header>
       <div className="project-archive">
         {projects.map((project) => (
@@ -55,21 +55,21 @@ export function About() {
     <>
       <header className="page-heading">
         <h1>About<span className="period">.</span></h1>
-        <p className="lead">I’m Godly K Mathews, a software engineer working across backend services, mobile apps, and developer tools.</p>
+        <p className="lead">I’m Godly K Mathews, a software development engineer. I build backend services, web and mobile applications, and developer tools.</p>
       </header>
       <section className="about-section">
-        <h2>How I work</h2>
+        <h2>Project experience</h2>
         <div className="about-copy">
-          <p>On <Link to="/projects#delivery">Digital Delivery</Link>, I helped build a way for drivers to collect signatures even when they lost their connection. On <Link to="/projects#karyadhyaksha">Karyadhyaksha</Link>, I built a retrieval pipeline so readers could trace an answer back to a page in a document.</p>
-          <p>Some of my tools start with a much smaller problem. <Link to="/projects#run-all-apps">Run All Apps</Link> puts the commands I use repeatedly within reach in the editor.</p>
+          <p>I co-developed the mobile app, dashboard, and API for <Link to="/projects#delivery">Digital Delivery</Link>. The app saves signatures offline and uploads them when the driver reconnects.</p>
+          <p>I built <Link to="/projects#run-all-apps">Run All Apps</Link> to run npm scripts from the VS Code status bar. For <Link to="/projects#karyadhyaksha">Karyadhyaksha</Link>, I built the backend that finds relevant pages in Malayalam and English documents.</p>
         </div>
       </section>
       <section className="about-section">
-        <h2>Toolkit</h2>
+        <h2>Technical skills</h2>
         <dl className="toolkit">
-          <div><dt>Backend &amp; data</dt><dd>Python, FastAPI, Node.js, PostgreSQL, SQLite</dd></div>
-          <div><dt>Interfaces</dt><dd>TypeScript, React, Flutter</dd></div>
-          <div><dt>Document search</dt><dd>Tesseract OCR, BGE-M3, Chroma</dd></div>
+          {skills.map((skill) => (
+            <div key={skill.name}><dt>{skill.name}</dt><dd>{skill.tools.join(", ")}</dd></div>
+          ))}
         </dl>
       </section>
       <section className="about-section">

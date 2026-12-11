@@ -30,7 +30,7 @@
 .hero-copy { position: relative; z-index: 1; }
 .hero-copy .kicker { margin-bottom: clamp(1.35rem, 2.3vw, 2.4rem); }
 .resume-hero h1 {
-  font-size: clamp(4.2rem, 8.8vw, 8.8rem);
+  font-size: clamp(3.6rem, 7.5vw, 7.35rem);
   font-weight: 500;
   line-height: .89;
   letter-spacing: -.07em;
@@ -132,11 +132,10 @@
 
 @media (max-width: 950px) and (min-width: 701px) {
   .resume-hero { min-height: 27rem; grid-template-columns: 1.05fr 1fr; }
-  .resume-hero h1 { font-size: 8.7vw; }
 }
 @media (max-width: 700px) {
   .resume-hero { min-height: auto; padding-block: 2.2rem 1.5rem; grid-template-columns: 1fr; }
-  .resume-hero h1 { font-size: clamp(3.65rem, 13.8vw, 5.9rem); }
+  .resume-hero h1 { font-size: clamp(2.8rem, 12.5vw, 5.7rem); }
   .hero-copy .kicker { margin-bottom: 1.35rem; }
   .hero-actions { margin-top: 1.4rem; }
   .stack-art { width: min(100%, 24rem); aspect-ratio: 1.6; margin: 1.3rem 0 0; }
@@ -150,5 +149,5 @@
 @media (max-width: 360px) {
   .hero-actions { gap: .3rem .9rem; }
   .action-button { padding: .55rem .8rem; gap: .6rem; font-size: .85rem; }
-  .resume-hero h1 { font-size: 13.5vw; }
+  .resume-hero h1 { font-size: 12.2vw; }
 }

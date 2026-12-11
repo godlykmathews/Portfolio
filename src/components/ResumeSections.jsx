@@ -1,30 +1,7 @@
 import { Link } from "react-router";
 import { projects } from "../projects.js";
+import { skills } from "../skills.js";
 import "../css/resume-sections.css";
-
-const skills = [
-  {
-    name: "Mobile & web apps",
-    icon: "interfaces",
-    description: "Interfaces for drivers in the field and teams back at the office.",
-    tools: ["Flutter & Dart", "React", "Offline sync"],
-    project: "delivery",
-  },
-  {
-    name: "Backend systems",
-    icon: "systems",
-    description: "APIs and storage for everything from delivery records to local voice notes.",
-    tools: ["Python & FastAPI", "PostgreSQL", "SQLite"],
-    project: "fieldmate",
-  },
-  {
-    name: "Document AI",
-    icon: "documents",
-    description: "Search tools that find answers in scanned documents and cite the source.",
-    tools: ["Tesseract OCR", "BGE-M3", "Chroma"],
-    project: "karyadhyaksha",
-  },
-];
 
 function Arrow({ className }) {
   return <span className={className} aria-hidden="true">↗</span>;
@@ -34,7 +11,7 @@ function SkillIcon({ name }) {
   const icons = {
     interfaces: <><path d="M14 24H4V6h23v6M4 10h23" /><rect x="17" y="15" width="12" height="16" rx="2" /><path d="M22 27h2" /></>,
     systems: <><ellipse cx="16" cy="8" rx="11" ry="4" /><path d="M5 8v16c0 5.3 22 5.3 22 0V8M5 16c0 5.3 22 5.3 22 0" /></>,
-    documents: <><path d="m16 4 13 7-13 7-13-7 13-7Zm-13 13 13 7 13-7M3 23l13 7 13-7" /></>,
+    models: <path d="m16 4 13 7-13 7-13-7 13-7Zm-13 13 13 7 13-7M3 23l13 7 13-7" />,
   };
   return (
     <svg viewBox="0 0 34 34" className="resume-skill-icon" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -46,17 +23,18 @@ function SkillIcon({ name }) {
 export function Expertise() {
   return (
     <section id="skills" className="resume-expertise" aria-labelledby="skills-title">
-      <h2 id="skills-title" className="resume-section-title">What I build.</h2>
+      <h2 id="skills-title" className="resume-section-title">Technical skills.</h2>
       <div className="resume-skill-grid">
         {skills.map((skill) => (
           <article key={skill.name} className="resume-skill">
             <SkillIcon name={skill.icon} />
             <h3>{skill.name}</h3>
-            <p>{skill.description}</p>
             <ul>{skill.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
-            <Link to={`/projects#${skill.project}`} className="resume-card-link" aria-label={`See a project featuring ${skill.name.toLowerCase()}`}>
-              <Arrow />
-            </Link>
+            <div className="skill-projects">
+              {projects.filter((project) => skill.projects.includes(project.id)).map((project) => (
+                <Link key={project.id} to={`/projects#${project.id}`}>{project.name} <Arrow /></Link>
+              ))}
+            </div>
           </article>
         ))}
       </div>
@@ -87,7 +65,7 @@ function SearchPreview() {
       <div className="resume-doc-stack">
         <div className="resume-doc-cover">
           <div className="resume-doc-head"><span>Karyadhyaksha</span><span>⌕</span></div>
-          <strong>Search<br />with sources.</strong>
+          <strong>Document<br />search</strong>
           <div className="resume-doc-lines"><i /><i /><i /></div>
           <div className="resume-doc-foot">Malayalam / English</div>
         </div>
@@ -102,7 +80,7 @@ export function SelectedWork() {
   return (
     <section id="work" className="resume-work" aria-labelledby="selected-work">
       <header className="resume-work-heading">
-        <h2 className="resume-section-title" id="selected-work">Selected work.</h2>
+        <h2 className="resume-section-title" id="selected-work">Selected projects.</h2>
         <Link to="/projects" className="resume-all-projects">All projects <Arrow /></Link>
       </header>
       {projects.filter((project) => previews[project.id]).map((project) => {
