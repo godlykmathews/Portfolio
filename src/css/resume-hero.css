@@ -28,13 +28,7 @@
   mask-image: radial-gradient(ellipse 42% 68% at 112% 100%, #000 20%, transparent 100%);
 }
 .hero-copy { position: relative; z-index: 1; }
-.hero-goal {
-  margin-top: 1.35rem;
-  color: var(--muted);
-  font-size: clamp(1.05rem, 1.55vw, 1.35rem);
-  line-height: 1.4;
-  text-wrap: balance;
-}
+.hero-copy .kicker { margin-bottom: clamp(1.35rem, 2.3vw, 2.4rem); }
 .resume-hero h1 {
   font-size: clamp(3.6rem, 7.5vw, 7.35rem);
   font-weight: 500;

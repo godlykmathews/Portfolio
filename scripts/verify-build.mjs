@@ -43,7 +43,6 @@ assert.deepEqual(resume, await readFile(resolve("public", resumeFile)), "Publish
 // Check what is actually shipped, including lazy-loaded articles and metadata.
 const publicWorkEmail = /(?<![\w.%+@-])(?:mailto:)?work\.godlykm@gmail\.com(?![\w.@-])/g;
 const publicProjectLocation = "Kochi and Idukki, Kerala";
-const publicCollege = "College of Engineering Kallooppara";
 const privateContent = /mailto:|tel:\+?\d|wa\.me\/|\b[\w.%+-]+@[\w-]+(?:\.[\w-]+)+\b|linkedin\.com|portrait|resume\.pdf|Kottayam|Kerala|Kochi|Kallooppara|Puthuppally|icfoss|Thinkvyne|Coxdo|College of Engineering/i;
 const outputFiles = await readdir("dist", { recursive: true, withFileTypes: true });
 let hasResumeLink = false;
@@ -57,7 +56,6 @@ for (const file of outputFiles.filter((entry) => entry.isFile())) {
     const remainingContent = content
       .replace(publicWorkEmail, "")
       .replaceAll(publicProjectLocation, "")
-      .replaceAll(publicCollege, "")
       .replaceAll(`/${resumeFile}`, "");
     assert.ok(!privateContent.test(remainingContent), `Private content in ${path}`);
     assert.ok(!/application\/rss\+xml|\/blog\/feed\.xml/i.test(content), `Feed in ${path}`);

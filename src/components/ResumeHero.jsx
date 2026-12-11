@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { DownloadIcon } from "./UI.jsx";
+import { DownloadIcon, NorthEastIcon } from "./UI.jsx";
 import { resumeUrl } from "../site.js";
 import "../css/resume-hero.css";
 
@@ -32,17 +32,32 @@ export function ResumeHero() {
     <section className="resume-hero" aria-labelledby="hero-title">
       <div className="hero-grain" aria-hidden="true" />
       <div className="hero-copy">
-        <h1 id="hero-title" aria-label="Godly K Mathews">
-          <span>Godly K</span>
-          <span className="hero-blue">Mathews<i className="title-spark" aria-hidden="true" /></span>
+        <p className="kicker"><span />Godly K Mathews / Portfolio</p>
+        <h1 id="hero-title" aria-label="Software Developer">
+          <span>Software</span>
+          <span className="hero-blue">developer.<i className="title-spark" aria-hidden="true" /></span>
         </h1>
-        <p className="hero-goal">Seeking my first software engineering role.</p>
         <div className="hero-actions">
           <a className="action-button" href={resumeUrl} download>Download résumé <DownloadIcon /></a>
           <Link className="work-jump" to="/#work">View projects <span aria-hidden="true">↓</span></Link>
         </div>
       </div>
       <StackIllustration />
+    </section>
+  );
+}
+
+export function Introduction() {
+  return (
+    <section className="resume-intro" aria-labelledby="intro-title">
+      <div>
+        <p className="intro-greeting">Hi, I’m</p>
+        <h2 id="intro-title">Godly K Mathews<span>.</span></h2>
+      </div>
+      <div className="intro-copy">
+        <p>I’m a software developer. I build web apps with React, mobile apps with Flutter, and backend APIs with Python.</p>
+        <Link className="inline-arrow" to="/about">More about me <NorthEastIcon /></Link>
+      </div>
     </section>
   );
 }

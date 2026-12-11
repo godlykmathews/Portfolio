@@ -114,10 +114,20 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); }
 .page-heading { padding: clamp(2.5rem, 6.5vw, 6rem) 0 clamp(2rem, 4.5vw, 4rem); }
 .lead { max-width: 39rem; margin-top: 1.2rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); color: var(--muted); }
 .project-detail, .about-section { display: grid; grid-template-columns: 2fr 3fr; align-items: start; gap: clamp(1.5rem, 6vw, 6rem); border-top: 1px solid var(--line); padding: clamp(1.8rem, 4vw, 3.7rem) 0; }
-.resume-page .education { padding-inline: var(--gutter); }
-.education h3 { font-size: clamp(1.35rem, 2.1vw, 2rem); letter-spacing: -.035em; line-height: 1.2; }
-.education p { margin-top: .4rem; }
-.education p:last-child { color: var(--muted); font-size: .95rem; }
+.resume-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(2.5rem, 4.8vw, 4.8rem) var(--gutter);
+  border-top: 1px solid var(--line);
+}
+.intro-greeting { margin-bottom: .45rem; font: 500 .82rem/1.4 var(--mono); letter-spacing: .085em; color: var(--muted); text-transform: uppercase; }
+.resume-intro h2 { font-size: clamp(2.5rem, 4.65vw, 4.9rem); letter-spacing: -.072em; }
+.resume-intro h2 span { color: var(--blue); }
+.intro-copy { max-width: 37rem; }
+.intro-copy p { font-size: clamp(1.12rem, 1.8vw, 1.65rem); line-height: 1.4; letter-spacing: -.035em; }
+.intro-copy .inline-arrow { margin-top: .45rem; }
 .project-detail h2 { overflow-wrap: anywhere; }
 .project-detail .stack { margin-top: 1.1rem; }
 .detail-copy > p + p { margin-top: .9rem; color: var(--muted); }
@@ -131,7 +141,7 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); }
 .not-found .text-link { margin-top: 1rem; }
 
 @media (max-width: 700px) {
-  .project-detail, .about-section { grid-template-columns: 1fr; gap: 1.15rem; }
+  .resume-intro, .project-detail, .about-section { grid-template-columns: 1fr; gap: 1.15rem; }
   .nav-links { gap: 0; }
   .nav-links a { padding-inline: .65rem; }
   .talk-link { gap: .5rem; }

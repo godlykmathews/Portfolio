@@ -1,4 +1,4 @@
-import { ResumeHero } from "../components/ResumeHero.jsx";
+import { Introduction, ResumeHero } from "../components/ResumeHero.jsx";
 import { Expertise, SelectedWork } from "../components/ResumeSections.jsx";
 import { projects } from "../projects.js";
 import { skills } from "../skills.js";
@@ -7,24 +7,11 @@ function Stack({ items }) {
   return <ul className="stack" aria-label="Technologies">{items.map((item) => <li key={item}>{item}</li>)}</ul>;
 }
 
-function Education() {
-  return (
-    <section className="about-section education" aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
-      <div>
-        <h3>B.Tech in Computer Science &amp; Engineering</h3>
-        <p>College of Engineering Kallooppara</p>
-        <p>Expected graduation in <time dateTime="2027">2027</time></p>
-      </div>
-    </section>
-  );
-}
-
 export function Home() {
   return (
     <>
       <ResumeHero />
-      <Education />
+      <Introduction />
       <Expertise />
       <SelectedWork />
     </>
@@ -68,9 +55,8 @@ export function About() {
     <>
       <header className="page-heading">
         <h1>About</h1>
-        <p className="lead">I’m Godly K Mathews. Outside class, I work on personal projects and take part in hackathons.</p>
+        <p className="lead">I’m Godly K Mathews, a software developer. Alongside web and mobile development, my interests include language models and model training.</p>
       </header>
-      <Education />
       <section className="about-section">
         <h2>Technical skills</h2>
         <dl className="toolkit">

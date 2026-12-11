@@ -3,8 +3,8 @@ export const resumeUrl = "/godly-k-mathews-resume.pdf";
 
 export const pages = [
   {
-    path: "/", name: "Home", title: "Godly K Mathews — Software Engineering Portfolio", component: "Home", legacy: "/index.html",
-    description: "Godly K Mathews is looking for his first software engineering role. Explore his projects, technical skills, and résumé.",
+    path: "/", name: "Home", title: "Godly K Mathews — Software Developer", component: "Home", legacy: "/index.html",
+    description: "Godly K Mathews is a software developer working with React, Flutter, and Python across web, mobile, and backend development.",
   },
   {
     path: "/projects", name: "Projects", component: "Projects",
@@ -16,7 +16,7 @@ export const pages = [
   },
   {
     path: "/about", name: "About", component: "About",
-    description: "Godly K Mathews’s education and technical skills.",
+    description: "Godly K Mathews’s personal and team projects, programming languages, and tools.",
   },
 ].map((page) => ({
   ...page,
