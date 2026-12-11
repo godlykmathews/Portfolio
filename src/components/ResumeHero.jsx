@@ -22,7 +22,7 @@ function StackIllustration() {
           <span className="plate-contacts"><i /><i /><i /><i /><i /></span>
         </div>
       </div>
-      <span className="stack-callout">React / FastAPI / PostgreSQL</span>
+      <span className="stack-callout">Build / Deploy / Scale</span>
     </div>
   );
 }
