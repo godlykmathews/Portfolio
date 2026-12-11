@@ -10,8 +10,8 @@ export const projects = [
       "I co-developed the Flutter driver app, React admin dashboard, and FastAPI backend. Drivers can collect signatures offline, and the app syncs queued records when their connection returns.",
     links: [
       {
-        label: "zedwell.com",
-        url: "https://zedwell.com",
+        label: "https://zedwell.in",
+        url: "https://zedwell.in",
       },
       {
         label: "Admin dashboard",
