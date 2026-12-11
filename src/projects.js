@@ -32,6 +32,22 @@ export const projects = [
     ],
   },
   {
+    id: "indian-flower-classifier",
+    name: "Indian Flower Classifier",
+    category: "Machine learning",
+    summary:
+      "A PyTorch image classifier that uses transfer learning with MobileNetV3-Small to recognize 28 categories of Indian flowers.",
+    stack: ["PyTorch", "MobileNetV3-Small"],
+    contribution:
+      "I trained the model on the Indian Medicinal Flower Image Dataset (IMFI), which contains 6,316 flower images collected in Kerala and Karnataka, India.",
+    links: [
+      {
+        label: "Source code",
+        url: "https://github.com/godlykmathews/IndianFlowerClassifier",
+      },
+    ],
+  },
+  {
     id: "run-all-apps",
     name: "Run All Apps",
     category: "Developer tools",
