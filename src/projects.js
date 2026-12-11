@@ -13,14 +13,6 @@ export const projects = [
         label: "https://zedwell.in",
         url: "https://zedwell.in",
       },
-      {
-        label: "Admin dashboard",
-        url: "https://github.com/godlykmathews/Driver-Admin-Portal",
-      },
-      {
-        label: "Backend",
-        url: "https://github.com/godlykmathews/Driver-Backend",
-      },
     ],
   },
   {
