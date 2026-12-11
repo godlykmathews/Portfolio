@@ -46,15 +46,30 @@ export function Expertise() {
   );
 }
 
+function animatePreviewOnEntry(element) {
+  if (!element || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < 0.25) return;
+    if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      element.classList.add("preview-visible");
+    }
+    observer.disconnect();
+  }, { threshold: 0.25 });
+
+  observer.observe(element);
+  return () => observer.disconnect();
+}
+
 function DeliveryPreview() {
   return (
-    <div className="resume-preview resume-delivery-preview" aria-hidden="true">
+    <div className="resume-preview resume-delivery-preview" ref={animatePreviewOnEntry} aria-hidden="true">
       <div className="resume-ticket">
         <div className="resume-ticket-head"><span>Digital Delivery</span><span>↗</span></div>
         <div className="resume-ticket-body">
           <strong>Proof of<br />delivery.</strong>
           <div className="resume-signature">
-            <svg viewBox="0 0 150 40" fill="none"><path d="M3 31C20 26 39 16 49 6c9-10 9-1 4 6L31 36c12-11 26-24 23-17l-6 11c9-9 17-14 14-8-1 4-2 8 2 7 7-4 12-11 12-6-1 4 4 4 9 1 8-5 7-1 13-3 11-3 19-5 37-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <svg viewBox="0 0 150 40" fill="none"><path pathLength="1" d="M3 31C20 26 39 16 49 6c9-10 9-1 4 6L31 36c12-11 26-24 23-17l-6 11c9-9 17-14 14-8-1 4-2 8 2 7 7-4 12-11 12-6-1 4 4 4 9 1 8-5 7-1 13-3 11-3 19-5 37-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </div>
         </div>
         <div className="resume-ticket-foot"><span>✓</span> Signature saved</div>
@@ -65,7 +80,7 @@ function DeliveryPreview() {
 
 function SearchPreview() {
   return (
-    <div className="resume-preview resume-search-preview" aria-hidden="true">
+    <div className="resume-preview resume-search-preview" ref={animatePreviewOnEntry} aria-hidden="true">
       <div className="resume-doc-stack">
         <div className="resume-doc-cover">
           <div className="resume-doc-head"><span>Karyadhyaksha</span><span>⌕</span></div>
