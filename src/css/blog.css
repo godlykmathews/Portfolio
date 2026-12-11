@@ -14,6 +14,7 @@
 .post-header { padding-bottom: 1.75rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
 .post-header h1 { font-size: clamp(2.5rem, 5.5vw, 4rem); margin-bottom: 1.25rem; }
 .post-header .stack { margin-top: .65rem; }
+.post-attribution { margin: 2rem 0 1.25rem; color: var(--muted); }
 .markdown-content { overflow-wrap: break-word; }
 .markdown-content p { margin-bottom: 1.25rem; }
 .markdown-content h2 { font-size: 1.65rem; margin: 2.25rem 0 1.125rem; }

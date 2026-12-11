@@ -31,9 +31,16 @@ test('summary and tags are optional; block-style YAML lists work', () => {
   const minimal = parsePost('minimal.md', markdown());
   assert.equal(minimal.summary, '');
   assert.deepEqual(minimal.tags, []);
+  assert.equal(minimal.originalUrl, undefined);
 
   const tagged = parsePost('tagged.md', markdown('title: Tagged\ndate: "2026-09-29"\ntags:\n  - FOSS\n  - web'));
   assert.deepEqual(tagged.tags, ['FOSS', 'web']);
+});
+
+test('retains the original Medium link for a locally republished article', () => {
+  const originalUrl = 'https://medium.com/@author/example-123';
+  const post = parsePost('reprint.md', markdown(`title: Reprint\ndate: 2025-01-01\noriginalUrl: ${originalUrl}`));
+  assert.equal(post.originalUrl, originalUrl);
 });
 
 test('rejects invalid metadata with the source filename in the error', () => {
@@ -48,6 +55,7 @@ test('rejects invalid metadata with the source filename in the error', () => {
     [markdown('title: Example\ndate: 2026-09-29\ntags: FOSS'), /tags/],
     [markdown('title: Example\ndate: 2026-09-29\ntags: [FOSS, " "]'), /tags/],
     [markdown('title: Example\ndate: 2026-09-29\ntags: [42]'), /tags/],
+    [markdown('title: Example\ndate: 2026-09-29\noriginalUrl: javascript:alert(1)'), /originalUrl/],
     [markdown(undefined, '   '), /Markdown/],
   ];
   for (const [source, reason] of invalid) {

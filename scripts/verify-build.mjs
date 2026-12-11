@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { access, readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { entryPaths, getAllPages, siteUrl } from "../src/site.js";
 import { readPosts } from "./blog.js";
 
@@ -49,6 +50,27 @@ const publicArticleTitle = "My First Internship Journey at Thinkvyne Digital";
 const publicArticleUrl = "https://medium.com/@godlykmathews/my-first-internship-journey-at-thinkvyne-digital-c5ffda0578ca";
 const privateContent = /mailto:|tel:\+?\d|wa\.me\/|\b[\w.%+-]+@[\w-]+(?:\.[\w-]+)+\b|linkedin\.com|portrait|resume\.pdf|Kottayam|Kerala|Kochi|Kallooppara|Puthuppally|icfoss|Thinkvyne|Coxdo|College of Engineering/i;
 const outputFiles = await readdir("dist", { recursive: true, withFileTypes: true });
+const publicArticlePhrases = new Map([
+  ["my-first-internship", ["When I joined <strong>Thinkvyne Digital</strong> as a"]],
+  ["my-project-journey", [
+    "Technical HSS Puthuppally Website",
+    "Cybernix YLLP &amp; Coxdo Solutions",
+    "Technical_Higher_Secondary_School_Puthuppally_Website",
+  ]],
+  ["my-journey-into-programming", ['<a href="https://www.linkedin.com/in/godly-k-mathews/">Godly K Mathews</a>']],
+]);
+const articlePhrasesByFile = new Map();
+const missingOriginalLinks = new Set();
+for (const { slug, originalUrl, html } of posts.filter((post) => post.originalUrl)) {
+  missingOriginalLinks.add(originalUrl);
+  const chunk = outputFiles.find((file) => file.isFile() && file.name.startsWith(`${slug}-`) && file.name.endsWith(".js"));
+  assert.ok(chunk, `Built article body: ${slug}`);
+  const path = resolve(chunk.parentPath, chunk.name);
+  const { default: builtHtml } = await import(pathToFileURL(path));
+  assert.equal(builtHtml, html, `Built article matches the local Markdown: ${slug}`);
+  assert.ok(!html.includes("medium.com/_/stat"), `RSS tracking image in ${slug}`);
+  articlePhrasesByFile.set(path, publicArticlePhrases.get(slug));
+}
 let hasResumeLink = false;
 for (const file of outputFiles.filter((entry) => entry.isFile())) {
   const path = resolve(file.parentPath, file.name);
@@ -57,13 +79,19 @@ for (const file of outputFiles.filter((entry) => entry.isFile())) {
   if (/\.(html|js|css|xml|txt)$/i.test(file.name)) {
     const content = await readFile(path, "utf8");
     hasResumeLink ||= /\.(html|js)$/i.test(file.name) && content.includes(`/${resumeFile}`);
-    const remainingContent = content
+    for (const url of missingOriginalLinks) {
+      if (content.includes(url)) missingOriginalLinks.delete(url);
+    }
+    let remainingContent = content
       .replace(publicWorkEmail, "")
       .replaceAll(publicProjectLocation, "")
       .replaceAll(publicDatasetLocation, "")
       .replaceAll(publicArticleTitle, "")
       .replaceAll(publicArticleUrl, "")
       .replaceAll(`/${resumeFile}`, "");
+    for (const phrase of articlePhrasesByFile.get(path) ?? []) {
+      remainingContent = remainingContent.replaceAll(phrase, "");
+    }
     assert.ok(!privateContent.test(remainingContent), `Private content in ${path}`);
     assert.ok(!/application\/rss\+xml|\/blog\/feed\.xml/i.test(content), `Feed in ${path}`);
     if (file.name.endsWith(".html")) {
@@ -79,6 +107,7 @@ for (const file of outputFiles.filter((entry) => entry.isFile())) {
   }
 }
 assert.ok(hasResumeLink, "Portfolio links to the published résumé");
+assert.deepEqual([...missingOriginalLinks], [], "Built blog links to each Medium original");
 for (const route of ["resume", "contact", "education", "experience", "achievements", "skills", "open-source", "blog/icfoss-internship"]) {
   for (const suffix of [".html", "/index.html"]) {
     await assert.rejects(access(resolve("dist", `${route}${suffix}`)), { code: "ENOENT" });
