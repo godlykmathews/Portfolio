@@ -32,11 +32,11 @@ export function ResumeHero() {
     <section className="resume-hero" aria-labelledby="hero-title">
       <div className="hero-grain" aria-hidden="true" />
       <div className="hero-copy">
-        <p className="kicker"><span />Computer science student</p>
         <h1 id="hero-title" aria-label="Godly K Mathews">
           <span>Godly K</span>
           <span className="hero-blue">Mathews<i className="title-spark" aria-hidden="true" /></span>
         </h1>
+        <p className="hero-goal">Seeking my first software engineering role.</p>
         <div className="hero-actions">
           <a className="action-button" href={resumeUrl} download>Download résumé <DownloadIcon /></a>
           <Link className="work-jump" to="/#work">View projects <span aria-hidden="true">↓</span></Link>

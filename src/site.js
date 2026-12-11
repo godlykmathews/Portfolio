@@ -3,8 +3,8 @@ export const resumeUrl = "/godly-k-mathews-resume.pdf";
 
 export const pages = [
   {
-    path: "/", name: "Home", title: "Godly K Mathews — Computer Science Student", component: "Home", legacy: "/index.html",
-    description: "Student portfolio of Godly K Mathews, a B.Tech candidate in Computer Science and Engineering, class of 2027.",
+    path: "/", name: "Home", title: "Godly K Mathews — Software Engineering Portfolio", component: "Home", legacy: "/index.html",
+    description: "Godly K Mathews is looking for his first software engineering role. Explore his projects, technical skills, and résumé.",
   },
   {
     path: "/projects", name: "Projects", component: "Projects",
@@ -16,7 +16,7 @@ export const pages = [
   },
   {
     path: "/about", name: "About", component: "About",
-    description: "Godly K Mathews’s education, technical skills, and interests as a computer science student.",
+    description: "Godly K Mathews’s education and technical skills.",
   },
 ].map((page) => ({
   ...page,

@@ -68,7 +68,7 @@ export function About() {
     <>
       <header className="page-heading">
         <h1>About</h1>
-        <p className="lead">I’m Godly K Mathews, a computer science student. Outside class, I work on personal projects and take part in hackathons.</p>
+        <p className="lead">I’m Godly K Mathews. Outside class, I work on personal projects and take part in hackathons.</p>
       </header>
       <Education />
       <section className="about-section">
