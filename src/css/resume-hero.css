@@ -130,6 +130,25 @@
 }
 .stack-callout::before { content: ""; width: 2.1em; height: 1px; background: currentColor; }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  .resume-hero h1 > span {
+    --entrance-y: .12em;
+    animation: hero-settle 460ms cubic-bezier(.2, .75, .25, 1) backwards;
+  }
+  .resume-hero h1 > span:nth-child(2) { animation-delay: 70ms; }
+
+  /* Individual translate preserves the isometric matrix on each plate. */
+  .stack-plate { animation: hero-settle 620ms cubic-bezier(.2, .75, .25, 1) backwards; }
+  .data-plate { --entrance-y: -5.5cqw; }
+  .service-plate { --entrance-y: 1.5cqw; animation-delay: 60ms; }
+  .interface-plate { --entrance-y: 7.5cqw; animation-delay: 120ms; }
+
+  @keyframes hero-settle {
+    from { translate: 0 var(--entrance-y); }
+    to { translate: none; }
+  }
+}
+
 @media (max-width: 950px) and (min-width: 701px) {
   .resume-hero { min-height: 27rem; grid-template-columns: 1.05fr 1fr; }
 }

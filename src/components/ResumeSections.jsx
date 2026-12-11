@@ -46,6 +46,35 @@ export function Expertise() {
   );
 }
 
+function animatePreviewOnEntry(artwork) {
+  if (!artwork || !("IntersectionObserver" in window)) return;
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  if (!motion.matches) return;
+
+  const frame = artwork.closest(".resume-preview");
+  const threshold = 0.6;
+  let timer;
+  frame.classList.add("preview-pending");
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      window.clearTimeout(timer);
+      if (entry.intersectionRatio < threshold) continue;
+      timer = window.setTimeout(() => {
+        frame.classList.remove("preview-pending");
+        if (motion.matches) frame.classList.add("preview-visible");
+        observer.disconnect();
+      }, 350);
+    }
+  }, { threshold });
+
+  observer.observe(artwork);
+  return () => {
+    observer.disconnect();
+    window.clearTimeout(timer);
+    frame.classList.remove("preview-pending", "preview-visible");
+  };
+}
+
 function DeliveryPreview() {
   return (
     <div className="resume-preview resume-delivery-preview" aria-hidden="true">
@@ -53,8 +82,8 @@ function DeliveryPreview() {
         <div className="resume-ticket-head"><span>Digital Delivery</span><span>↗</span></div>
         <div className="resume-ticket-body">
           <strong>Proof of<br />delivery.</strong>
-          <div className="resume-signature">
-            <svg viewBox="0 0 150 40" fill="none"><path d="M3 31C20 26 39 16 49 6c9-10 9-1 4 6L31 36c12-11 26-24 23-17l-6 11c9-9 17-14 14-8-1 4-2 8 2 7 7-4 12-11 12-6-1 4 4 4 9 1 8-5 7-1 13-3 11-3 19-5 37-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <div className="resume-signature" ref={animatePreviewOnEntry}>
+            <svg viewBox="0 0 150 40" fill="none"><path pathLength="1" d="M3 31C20 26 39 16 49 6c9-10 9-1 4 6L31 36c12-11 26-24 23-17l-6 11c9-9 17-14 14-8-1 4-2 8 2 7 7-4 12-11 12-6-1 4 4 4 9 1 8-5 7-1 13-3 11-3 19-5 37-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </div>
         </div>
         <div className="resume-ticket-foot"><span>✓</span> Signature saved</div>
@@ -66,7 +95,7 @@ function DeliveryPreview() {
 function SearchPreview() {
   return (
     <div className="resume-preview resume-search-preview" aria-hidden="true">
-      <div className="resume-doc-stack">
+      <div className="resume-doc-stack" ref={animatePreviewOnEntry}>
         <div className="resume-doc-cover">
           <div className="resume-doc-head"><span>Karyadhyaksha</span><span>⌕</span></div>
           <strong>Document<br />search</strong>
