@@ -110,6 +110,10 @@ export const projects = [
       "I wrote the page templates and added settings that editors can change in Ghost Admin.",
     links: [
       {
+        label: "khojbeenmandali.in",
+        url: "https://khojbeenmandali.in",
+      },
+      {
         label: "Source code",
         url: "https://github.com/godlykmathews/khojbeen-mandali-theme",
       },
