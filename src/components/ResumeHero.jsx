@@ -56,7 +56,7 @@ export function Introduction() {
         <h2 id="intro-title">Godly K Mathews<span>.</span></h2>
       </div>
       <div className="intro-copy">
-        <p>I build mobile apps that work <em>offline</em>, document search tools that link answers to their <em>sources</em>, and extensions for developers.</p>
+        <p>Software engineer building <em>fast</em> web apps, <em>scalable</em> backends, and tools for developers.</p>
         <Link className="inline-arrow" to="/about">More about me <NorthEastIcon /></Link>
       </div>
     </section>
